@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanji N5 — Nihongo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-sm navbar-dark navbar-nihongo shadow">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="trilha.html">日本語</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#barra-nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="barra-nav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="trilha.html">Trilha</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Projetos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Sobre</a>
+                </li>
+            </ul>
+
+            <form class="d-flex form-busca" role="search">
+                <input class="form-control me-2" type="text" placeholder="Pesquisar uma trilha">
+                <button class="btn btn-busca" type="submit">
+                    <img src="img/magnifying-glass-solid-full.svg" style="width: 22px; height: 22px;" alt="Buscar">
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+
+    <p class="quiz-eyebrow">Nível Básico</p>
+    <h1 id="kanjiEscolhido" class="quiz-titulo my-3">Kanji N5</h1>
+    <p class="quiz-subtitulo mb-4">Leia o kanji e escreva a leitura em hiragana e o significado em português.</p>
+
+    <div class="d-flex justify-content-center mt-4">
+        <button type="button" class="btn btn-gerar p-3" id="btnGerar">Gerar Kanji</button>
+    </div>
+
+    <div class="container d-flex flex-column align-items-center mt-5" style="gap: 1rem;">
+        <input class="form-control campo-quiz shadow-sm" style="max-width: 420px;" id="respostaKanji" type="text" placeholder="Escreva em hiragana" autocomplete="off">
+        <input class="form-control campo-quiz shadow-sm" style="max-width: 420px;" id="respostaSignificado" type="text" placeholder="Escreva o significado" autocomplete="off">
+    </div>
+
+    <div class="d-flex justify-content-center mt-4">
+        <button type="button" class="btn btn-confirmar p-3" id="btnConferir">
+            さあ行こう！
+        </button>
+    </div>
+
+    <div id="respostaQuiz" class="text-center mt-5"></div>
+
+</div>
+
+<footer class="rodape-nihongo">
+    頑張って！ — continue praticando um pouco todos os dias
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="js/busca.js"></script>
+<script src="js/quiz-engine.js"></script>
+<script>
+
+const kanjiN5 = [
+  { kanji: "日", readings: ["にち", "ひ", "か"], meaning: "sol, dia" },
+  { kanji: "日の出", readings: ["ひので"], meaning: "nascer do sol" },
+  { kanji: "日の入り", readings: ["ひのいり"], meaning: "pôr do sol" },
+  { kanji: "今日", readings: ["きょう"], meaning: "hoje" },
+  { kanji: "毎日", readings: ["まいにち"], meaning: "todo dia" },
+  { kanji: "日常", readings: ["にちじょう"], meaning: "diariamente" },
+  { kanji: "明日", readings: ["あした"], meaning: "amanhã" },
+  { kanji: "昨日", readings: ["きのう"], meaning: "ontem" },
+  { kanji: "一", readings: ["いち", "いつ"], meaning: "um" },
+  { kanji: "二", readings: ["に"], meaning: "dois" },
+  { kanji: "三", readings: ["さん"], meaning: "três" },
+  { kanji: "四", readings: ["し", "よん"], meaning: "quatro" },
+  { kanji: "五", readings: ["ご"], meaning: "cinco" },
+  { kanji: "六", readings: ["ろく"], meaning: "seis" },
+  { kanji: "七", readings: ["しち", "なな"], meaning: "sete" },
+  { kanji: "八", readings: ["はち"], meaning: "oito" },
+  { kanji: "九", readings: ["きゅう", "く"], meaning: "nove" },
+  { kanji: "十", readings: ["じゅう", "とお"], meaning: "dez" },
+  { kanji: "百", readings: ["ひゃく"], meaning: "cem" },
+  { kanji: "千", readings: ["せん"], meaning: "mil" },
+  { kanji: "万", readings: ["まん"], meaning: "dez mil" },
+  { kanji: "円", readings: ["えん"], meaning: "yen, círculo" },
+  { kanji: "時", readings: ["じ"], meaning: "hora" },
+  { kanji: "分", readings: ["ふん", "ぶん", "わ"], meaning: "minuto, entender, dividir" },
+  { kanji: "半", readings: ["はん"], meaning: "metade" },
+  { kanji: "年", readings: ["ねん", "とし"], meaning: "ano" },
+  { kanji: "月", readings: ["げつ", "がつ", "つき"], meaning: "mês, lua" },
+  { kanji: "火", readings: ["か", "ひ"], meaning: "fogo" },
+  { kanji: "水", readings: ["すい", "みず"], meaning: "água" },
+  { kanji: "木", readings: ["もく", "き"], meaning: "árvore, madeira" },
+  { kanji: "金", readings: ["きん", "かね"], meaning: "ouro, dinheiro" },
+  { kanji: "土", readings: ["ど", "と", "つち"], meaning: "terra, solo" },
+  { kanji: "曜", readings: ["よう"], meaning: "dia da semana" },
+  { kanji: "上", readings: ["じょう", "うえ", "あ"], meaning: "em cima, subir" },
+  { kanji: "下", readings: ["か", "した", "さ"], meaning: "embaixo, descer" },
+  { kanji: "中", readings: ["ちゅう", "なか"], meaning: "meio, dentro" },
+  { kanji: "前", readings: ["ぜん", "まえ"], meaning: "antes, frente" },
+  { kanji: "後", readings: ["ご", "こう", "あと", "のち"], meaning: "depois, atrás" },
+  { kanji: "左", readings: ["さ", "ひだり"], meaning: "esquerda" },
+  { kanji: "右", readings: ["ゆう", "う", "みぎ"], meaning: "direita" },
+  { kanji: "北", readings: ["ほく", "きた"], meaning: "norte" },
+  { kanji: "南", readings: ["なん", "みなみ"], meaning: "sul" },
+  { kanji: "東", readings: ["とう", "ひがし"], meaning: "leste" },
+  { kanji: "西", readings: ["せい", "さい", "にし"], meaning: "oeste" },
+  { kanji: "外", readings: ["がい", "そと", "ほか"], meaning: "fora, exterior" },
+  { kanji: "名", readings: ["めい", "みょう", "な"], meaning: "nome, famoso" },
+  { kanji: "高", readings: ["こう", "たか"], meaning: "alto, caro" },
+  { kanji: "小", readings: ["しょう", "ちい", "こ"], meaning: "pequeno" },
+  { kanji: "大", readings: ["だい", "たい", "おお"], meaning: "grande" },
+  { kanji: "長", readings: ["ちょう", "なが"], meaning: "longo, chefe" },
+  { kanji: "学", readings: ["がく", "まな"], meaning: "estudo, aprendizagem" },
+  { kanji: "校", readings: ["こう"], meaning: "escola" },
+  { kanji: "生", readings: ["せい", "しょう", "い", "なま", "う"], meaning: "vida, nascimento, estudante" },
+  { kanji: "山", readings: ["さん", "やま"], meaning: "montanha" },
+  { kanji: "川", readings: ["せん", "かわ"], meaning: "rio" },
+  { kanji: "白", readings: ["はく", "しろ", "しら"], meaning: "branco" },
+  { kanji: "天", readings: ["てん", "あま"], meaning: "céu, paraíso" },
+  { kanji: "雨", readings: ["う", "あめ", "あま"], meaning: "chuva" },
+  { kanji: "電", readings: ["でん"], meaning: "eletricidade" },
+  { kanji: "気", readings: ["き", "け"], meaning: "espírito, energia, atmosfera" },
+  { kanji: "車", readings: ["しゃ", "くるま"], meaning: "carro" },
+  { kanji: "国", readings: ["こく", "くに"], meaning: "país" },
+  { kanji: "話", readings: ["わ", "はなし", "はな"], meaning: "falar, conversa" },
+  { kanji: "聞", readings: ["ぶん", "もん", "き"], meaning: "ouvir, perguntar" },
+  { kanji: "食", readings: ["しょく", "た"], meaning: "comer, comida" },
+  { kanji: "読", readings: ["どく", "と", "よ"], meaning: "ler" },
+  { kanji: "来", readings: ["らい", "く"], meaning: "vir" },
+  { kanji: "書", readings: ["しょ", "か"], meaning: "escrever" },
+  { kanji: "見", readings: ["けん", "み"], meaning: "ver" },
+  { kanji: "行", readings: ["こう", "ぎょう", "い", "おこな"], meaning: "ir, realizar" },
+  { kanji: "出", readings: ["しゅつ", "で", "だ"], meaning: "sair, saída" },
+  { kanji: "入", readings: ["にゅう", "はい", "い"], meaning: "entrar, entrada" },
+  { kanji: "休", readings: ["きゅう", "やす"], meaning: "descansar, feriado" },
+  { kanji: "会", readings: ["かい", "あ"], meaning: "encontrar, reunião" },
+  { kanji: "私", readings: ["し", "わたくし", "わたし"], meaning: "eu, privado" },
+  { kanji: "女", readings: ["じょ", "にょう", "おんな", "め"], meaning: "mulher" },
+  { kanji: "男", readings: ["だん", "なん", "おとこ"], meaning: "homem" },
+  { kanji: "人", readings: ["じん", "にん", "ひと"], meaning: "pessoa" },
+  { kanji: "子", readings: ["し", "す", "こ"], meaning: "criança" },
+  { kanji: "父", readings: ["ふ", "ちち"], meaning: "pai" },
+  { kanji: "母", readings: ["ぼ", "はは"], meaning: "mãe" },
+  { kanji: "友", readings: ["ゆう", "とも"], meaning: "amigo" },
+  { kanji: "口", readings: ["こう", "く", "くち"], meaning: "boca" },
+  { kanji: "目", readings: ["もく", "め"], meaning: "olho" },
+  { kanji: "耳", readings: ["じ", "みみ"], meaning: "orelha" },
+  { kanji: "手", readings: ["しゅ", "て"], meaning: "mão" },
+  { kanji: "足", readings: ["そく", "あし", "た"], meaning: "pé, suficiente" },
+  { kanji: "力", readings: ["りょく", "りき", "ちから"], meaning: "força, poder" },
+  { kanji: "犬", readings: ["けん", "いぬ"], meaning: "cachorro" },
+  { kanji: "花", readings: ["か", "はな"], meaning: "flor" },
+  { kanji: "草", readings: ["そう", "くさ"], meaning: "grama" },
+  { kanji: "林", readings: ["りん", "はやし"], meaning: "bosque" },
+  { kanji: "森", readings: ["しん", "もり"], meaning: "floresta" },
+  { kanji: "竹", readings: ["ちく", "たけ"], meaning: "bambu" },
+  { kanji: "米", readings: ["べい", "まい", "こめ"], meaning: "arroz, Estados Unidos" },
+  { kanji: "本", readings: ["ほん", "もと"], meaning: "livro, origem" },
+  { kanji: "村", readings: ["そん", "むら"], meaning: "vila" },
+  { kanji: "町", readings: ["ちょう", "まち"], meaning: "cidade, bairro" },
+  { kanji: "市", readings: ["し", "いち"], meaning: "cidade, mercado" },
+  { kanji: "京", readings: ["きょう", "けい"], meaning: "capital" },
+  { kanji: "王", readings: ["おう"], meaning: "rei" },
+  { kanji: "石", readings: ["せき", "しゃく", "いし"], meaning: "pedra" },
+  { kanji: "田", readings: ["でん", "た"], meaning: "arrozal" },
+  { kanji: "空", readings: ["くう", "そら", "あ"], meaning: "céu, vazio" },
+  { kanji: "先", readings: ["せん", "さき"], meaning: "antes, precedente" },
+  { kanji: "字", readings: ["じ"], meaning: "caractere, letra" },
+  { kanji: "朝", readings: ["ちょう", "あさ"], meaning: "manhã" },
+  { kanji: "昼", readings: ["ちゅう", "ひる"], meaning: "meio-dia, tarde" },
+  { kanji: "晚", readings: ["ばん"], meaning: "noite" },
+  { kanji: "今", readings: ["いま", "こん"], meaning: "agora" },
+  { kanji: "毎", readings: ["まい"], meaning: "todo, cada" },
+  { kanji: "何", readings: ["か", "なに", "なん"], meaning: "o quê, qual" }
+];
+
+QuizEngine.iniciarQuiz({
+  dados: kanjiN5,
+  campoExibido: "kanji",
+  elExibicao: document.getElementById("kanjiEscolhido"),
+  elGerar: document.getElementById("btnGerar"),
+  elConferir: document.getElementById("btnConferir"),
+  elResultado: document.getElementById("respostaQuiz"),
+  campos: [
+    { el: document.getElementById("respostaKanji"), campo: "readings" },
+    { el: document.getElementById("respostaSignificado"), campo: "meaning" }
+  ],
+  montarInfo: (item) =>
+    `<strong>Leituras:</strong> ${item.readings.join("、")}<br>` +
+    `<strong>Significado:</strong> ${item.meaning}`
+});
+
+</script>
+</body>
+</html>

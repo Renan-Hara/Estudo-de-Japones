@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modos — Nihongo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-sm navbar-dark navbar-nihongo shadow">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="trilha.html">日本語</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#barra-nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="barra-nav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="trilha.html">Trilha</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Projetos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Sobre</a>
+                </li>
+            </ul>
+
+            <form class="d-flex form-busca" role="search">
+                <input class="form-control me-2" type="text" placeholder="Pesquisar uma trilha">
+                <button class="btn btn-busca" type="submit">
+                    <img src="img/magnifying-glass-solid-full.svg" style="width: 22px; height: 22px;" alt="Buscar">
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+
+    <p class="quiz-eyebrow">Nível Básico</p>
+    <h1 id="modoEscolhido" class="quiz-titulo my-3" style="font-size: 2.3rem;">Modo</h1>
+    <p class="quiz-subtitulo mb-4">Veja a estrutura gramatical e escreva o romaji e o significado.</p>
+
+    <div class="d-flex justify-content-center mt-4">
+        <button type="button" class="btn btn-gerar p-3" id="btnGerar">Gerar modo</button>
+    </div>
+
+    <div class="container d-flex flex-column align-items-center mt-5" style="gap: 1rem;">
+        <input class="form-control campo-quiz shadow-sm" style="max-width: 420px;" id="respostaRomaji" type="text" placeholder="Escreva em romaji" autocomplete="off">
+        <input class="form-control campo-quiz shadow-sm" style="max-width: 420px;" id="respostaSignificado" type="text" placeholder="Escreva o significado" autocomplete="off">
+    </div>
+
+    <div class="d-flex justify-content-center mt-4">
+        <button type="button" class="btn btn-confirmar p-3" id="btnConferir">
+            さあ行こう！
+        </button>
+    </div>
+
+    <div id="respostaQuiz" class="text-center mt-5"></div>
+
+</div>
+
+<footer class="rodape-nihongo">
+    頑張って！ — continue praticando um pouco todos os dias
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="js/busca.js"></script>
+<script src="js/quiz-engine.js"></script>
+<script>
+
+const modos = [
+  { frase: "〜てください", romaji: ["te kudasai"], meaning: "por favor, faça" },
+  { frase: "〜てもいいですか", romaji: ["te mo ii desu ka"], meaning: "posso" },
+  { frase: "〜てはいけません", romaji: ["te wa ikemasen"], meaning: "não pode" },
+  { frase: "〜ましょう", romaji: ["mashou", "masho"], meaning: "vamos" },
+  { frase: "〜ませんか", romaji: ["masenka"], meaning: "não gostaria de" },
+  { frase: "お願いします", romaji: ["onegaishimasu"], meaning: "por favor" },
+  { frase: "すみませんが", romaji: ["sumimasenga"], meaning: "desculpe, mas" },
+  { frase: "〜たいです", romaji: ["tai desu"], meaning: "eu quero" },
+  { frase: "〜なければなりません", romaji: ["nakereba narimasen"], meaning: "tenho que" },
+  { frase: "〜てもかまいません", romaji: ["te mo kamaimasen"], meaning: "tudo bem se" }
+];
+
+QuizEngine.iniciarQuiz({
+  dados: modos,
+  campoExibido: "frase",
+  elExibicao: document.getElementById("modoEscolhido"),
+  elGerar: document.getElementById("btnGerar"),
+  elConferir: document.getElementById("btnConferir"),
+  elResultado: document.getElementById("respostaQuiz"),
+  campos: [
+    { el: document.getElementById("respostaRomaji"), campo: "romaji" },
+    { el: document.getElementById("respostaSignificado"), campo: "meaning" }
+  ],
+  montarInfo: (item) =>
+    `<strong>Romaji:</strong> ${item.romaji[0]}<br>` +
+    `<strong>Significado:</strong> ${item.meaning}`
+});
+
+</script>
+</body>
+</html>

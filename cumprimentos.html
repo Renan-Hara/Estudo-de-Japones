@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cumprimentos — Nihongo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-sm navbar-dark navbar-nihongo shadow">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="trilha.html">日本語</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#barra-nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="barra-nav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="trilha.html">Trilha</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Projetos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Sobre</a>
+                </li>
+            </ul>
+
+            <form class="d-flex form-busca" role="search">
+                <input class="form-control me-2" type="text" placeholder="Pesquisar uma trilha">
+                <button class="btn btn-busca" type="submit">
+                    <img src="img/magnifying-glass-solid-full.svg" style="width: 22px; height: 22px;" alt="Buscar">
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+
+    <p class="quiz-eyebrow">Nível Básico</p>
+    <h1 id="cumprimentoEscolhido" class="quiz-titulo my-3" style="font-size: 2.6rem;">Cumprimento</h1>
+    <p class="quiz-subtitulo mb-4">Veja a expressão e escreva o romaji e o significado em português.</p>
+
+    <div class="d-flex justify-content-center mt-4">
+        <button type="button" class="btn btn-gerar p-3" id="btnGerar">Gerar expressão</button>
+    </div>
+
+    <div class="container d-flex flex-column align-items-center mt-5" style="gap: 1rem;">
+        <input class="form-control campo-quiz shadow-sm" style="max-width: 420px;" id="respostaRomaji" type="text" placeholder="Escreva em romaji" autocomplete="off">
+        <input class="form-control campo-quiz shadow-sm" style="max-width: 420px;" id="respostaSignificado" type="text" placeholder="Escreva o significado" autocomplete="off">
+    </div>
+
+    <div class="d-flex justify-content-center mt-4">
+        <button type="button" class="btn btn-confirmar p-3" id="btnConferir">
+            さあ行こう！
+        </button>
+    </div>
+
+    <div id="respostaQuiz" class="text-center mt-5"></div>
+
+</div>
+
+<footer class="rodape-nihongo">
+    頑張って！ — continue praticando um pouco todos os dias
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="js/busca.js"></script>
+<script src="js/quiz-engine.js"></script>
+<script>
+
+const cumprimentos = [
+  { frase: "おはようございます", romaji: ["ohayou gozaimasu", "ohayo gozaimasu"], meaning: "bom dia (formal)" },
+  { frase: "おはよう", romaji: ["ohayou", "ohayo"], meaning: "bom dia (informal)" },
+  { frase: "こんにちは", romaji: ["konnichiwa"], meaning: "boa tarde, olá" },
+  { frase: "こんばんは", romaji: ["konbanwa"], meaning: "boa noite" },
+  { frase: "おやすみなさい", romaji: ["oyasuminasai"], meaning: "boa noite (ao dormir)" },
+  { frase: "さようなら", romaji: ["sayounara", "sayonara"], meaning: "adeus" },
+  { frase: "またね", romaji: ["matane"], meaning: "até mais" },
+  { frase: "はじめまして", romaji: ["hajimemashite"], meaning: "prazer em conhecer" },
+  { frase: "よろしくお願いします", romaji: ["yoroshiku onegaishimasu"], meaning: "prazer, conte comigo" },
+  { frase: "ありがとうございます", romaji: ["arigatou gozaimasu", "arigato gozaimasu"], meaning: "muito obrigado" },
+  { frase: "どういたしまして", romaji: ["dou itashimashite", "do itashimashite"], meaning: "de nada" },
+  { frase: "すみません", romaji: ["sumimasen"], meaning: "desculpe, com licença" },
+  { frase: "ごめんなさい", romaji: ["gomennasai"], meaning: "desculpe" },
+  { frase: "お元気ですか", romaji: ["ogenki desu ka", "o genki desu ka"], meaning: "como você está" },
+  { frase: "元気です", romaji: ["genki desu"], meaning: "estou bem" },
+  { frase: "いただきます", romaji: ["itadakimasu"], meaning: "bom apetite, vou comer" },
+  { frase: "ごちそうさまでした", romaji: ["gochisousama deshita", "gochisosama deshita"], meaning: "estava delicioso" },
+  { frase: "いってきます", romaji: ["ittekimasu"], meaning: "já vou, já volto" },
+  { frase: "いってらっしゃい", romaji: ["itterasshai"], meaning: "vá e volte bem" },
+  { frase: "ただいま", romaji: ["tadaima"], meaning: "cheguei" },
+  { frase: "おかえりなさい", romaji: ["okaerinasai"], meaning: "bem-vindo de volta" }
+];
+
+QuizEngine.iniciarQuiz({
+  dados: cumprimentos,
+  campoExibido: "frase",
+  elExibicao: document.getElementById("cumprimentoEscolhido"),
+  elGerar: document.getElementById("btnGerar"),
+  elConferir: document.getElementById("btnConferir"),
+  elResultado: document.getElementById("respostaQuiz"),
+  campos: [
+    { el: document.getElementById("respostaRomaji"), campo: "romaji" },
+    { el: document.getElementById("respostaSignificado"), campo: "meaning" }
+  ],
+  montarInfo: (item) =>
+    `<strong>Romaji:</strong> ${item.romaji[0]}<br>` +
+    `<strong>Significado:</strong> ${item.meaning}`
+});
+
+</script>
+</body>
+</html>

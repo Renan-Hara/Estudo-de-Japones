@@ -1,0 +1,381 @@
+:root{
+  --sumi: #211f1c;
+  --sumi-soft: #4a463f;
+  --washi: #f7f1e4;
+  --washi-deep: #ece1c8;
+  --ai: #22395c;
+  --ai-deep: #16283f;
+  --hanko: #ac3729;
+  --hanko-deep: #8a2c21;
+  --gold: #b8923f;
+  --mist: #d8cdb3;
+
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+}
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html{
+  scroll-behavior: smooth;
+}
+
+body{
+  background-color: var(--washi);
+  color: var(--sumi);
+  font-family: var(--font-body);
+}
+
+a{
+  text-decoration: none;
+}
+
+::selection{
+  background: var(--hanko);
+  color: var(--washi);
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---> Navbar <--- */
+
+.navbar-nihongo{
+  background-color: var(--ai) !important;
+  border-bottom: 3px solid var(--hanko);
+}
+
+.navbar-nihongo .navbar-brand{
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  letter-spacing: 0.06em;
+  color: var(--washi) !important;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.navbar-nihongo .navbar-brand::before{
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--hanko);
+}
+
+.navbar-nihongo .nav-link{
+  color: rgba(247,241,228,0.8) !important;
+  letter-spacing: 0.03em;
+}
+
+.navbar-nihongo .nav-link:hover{
+  color: var(--washi) !important;
+}
+
+.navbar-nihongo .nav-link.active{
+  color: var(--gold) !important;
+  font-weight: 600;
+}
+
+.navbar-nihongo .form-control{
+  background: rgba(247,241,228,0.08);
+  border: 1px solid rgba(247,241,228,0.25);
+  color: var(--washi);
+}
+
+.navbar-nihongo .form-control::placeholder{
+  color: rgba(247,241,228,0.55);
+}
+
+.navbar-nihongo .form-control:focus{
+  background: rgba(247,241,228,0.12);
+  border-color: var(--gold);
+  color: var(--washi);
+  box-shadow: none;
+}
+
+.btn-busca{
+  background: var(--hanko);
+  border: none;
+}
+
+.btn-busca:hover{
+  background: var(--hanko-deep);
+}
+
+.btn-busca img{
+  filter: invert(1);
+}
+
+/* ---> Hero Section <---  */
+
+.hero-trilha{
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(22,40,63,0.90), rgba(33,31,28,0.94));
+  background-size: cover;
+  background-position: center 68%;
+  color: var(--washi);
+  padding: 4.5rem 1.25rem 3.5rem;
+  text-align: center;
+}
+
+.hero-trilha .eyebrow{
+  font-family: var(--font-body);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--gold);
+}
+
+.hero-trilha h1{
+  font-family: var(--font-display);
+  font-size: 3rem;
+  letter-spacing: 0.06em;
+  margin-top: 0.5rem;
+}
+
+.hero-trilha p{
+  font-family: var(--font-body);
+  opacity: 0.85;
+  max-width: 38rem;
+  margin: 0.9rem auto 0;
+  line-height: 1.6;
+}
+
+/* ---> Cards <--- */
+
+.card-trilha{
+  border: none;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fffdf8;
+  box-shadow: 0 10px 24px rgba(33,31,28,0.12);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  animation: fadeIn 0.6s ease-out both;
+  height: 100%;
+}
+
+.card-trilha:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 18px 32px rgba(33,31,28,0.5);
+}
+
+.card-trilha .card-header{
+  background: var(--ai);
+  color: var(--washi);
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  border: none;
+  padding: 1rem;
+}
+
+.card-trilha .card-body{
+  font-family: var(--font-display);
+  color: var(--sumi);
+  min-height: 220px;
+}
+
+.card-trilha .card-body i{
+  color: var(--ai);
+}
+
+.card-trilha .card-footer{
+  background: var(--hanko);
+  color: var(--washi);
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  padding: 0.65rem 1rem;
+}
+
+/* ---> Trilhas <--- */
+
+.quiz-eyebrow{
+  text-align: center;
+  font-family: var(--font-body);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--hanko);
+  margin-top: 2.5rem;
+}
+
+.quiz-titulo{
+  font-family: var(--font-display);
+  font-size: 4.2rem;
+  text-align: center;
+  color: var(--sumi);
+  min-height: 1.3em;
+  word-break: break-word;
+}
+
+.quiz-subtitulo{
+  text-align: center;
+  color: var(--sumi-soft);
+  font-size: 0.95rem;
+}
+
+.btn-gerar{
+  background: var(--ai);
+  border: none;
+  color: var(--washi);
+  font-family: var(--font-body);
+  letter-spacing: 0.05em;
+  padding: 0.85rem 2rem;
+  border-radius: 3px;
+}
+
+.btn-gerar:hover{
+  background: var(--ai-deep);
+  color: var(--washi);
+}
+
+.btn-confirmar{
+  background: var(--hanko);
+  border: none;
+  color: var(--washi);
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+  padding: 0.85rem 2rem;
+  border-radius: 3px;
+}
+
+.btn-confirmar:hover{
+  background: var(--hanko-deep);
+  color: var(--washi);
+}
+
+.campo-quiz{
+  background: #fffdf8;
+  border: 1px solid var(--mist);
+  color: var(--sumi);
+  font-family: var(--font-body);
+  border-radius: 3px;
+}
+
+.campo-quiz:focus{
+  border-color: var(--ai);
+  box-shadow: 0 0 0 0.2rem rgba(34,57,92,0.15);
+  background: #fffdf8;
+  color: var(--sumi);
+}
+
+.dica-exemplo{
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--sumi-soft);
+  text-align: center;
+}
+
+#respostaQuiz{
+  animation: fadeIn 0.4s ease-out;
+}
+
+.resultado-caixa{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.quiz-info{
+  font-family: var(--font-body);
+  line-height: 1.7;
+}
+
+.quiz-info strong{
+  color: var(--sumi);
+}
+
+/* ---> Hanko <--- */
+
+.hanko{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 6px;
+  border: 4px solid currentColor;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  transform: rotate(-8deg) scale(0.6);
+  opacity: 0;
+  animation: carimbar 0.4s ease-out forwards;
+  margin-bottom: 20px;
+}
+
+.hanko-ok{
+  color: var(--hanko);
+}
+
+.hanko-erro{
+  color: var(--sumi-soft);
+}
+
+@keyframes carimbar{
+  0%{
+    opacity: 0;
+    transform: rotate(-18deg) scale(1.7);
+  }
+  60%{
+    opacity: 1;
+    transform: rotate(-8deg) scale(0.85);
+  }
+  100%{
+    opacity: 1;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+
+@keyframes fadeIn{
+  from{
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+.rodape-nihongo{
+  text-align: center;
+  padding: 2.5rem 1rem 2rem;
+  color: var(--sumi-soft);
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+}
+
+/* =========================================================
+   RESPONSIVO
+   ========================================================= */
+@media (max-width: 768px){
+  .quiz-titulo{
+    font-size: 2.8rem;
+  }
+  .hero-trilha h1{
+    font-size: 2.1rem;
+  }
+  .card-trilha .card-body{
+    min-height: 180px;
+  }
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verbos — Nihongo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-sm navbar-dark navbar-nihongo shadow">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="trilha.html">日本語</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#barra-nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="barra-nav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="trilha.html">Trilha</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Projetos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Sobre</a>
+                </li>
+            </ul>
+
+            <form class="d-flex form-busca" role="search">
+                <input class="form-control me-2" type="text" placeholder="Pesquisar uma trilha">
+                <button class="btn btn-busca" type="submit">
+                    <img src="img/magnifying-glass-solid-full.svg" style="width: 22px; height: 22px;" alt="Buscar">
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+
+    <p class="quiz-eyebrow">Nível Básico</p>
+    <h1 id="verboEscolhido" class="quiz-titulo my-3">Verbo</h1>
+    <p class="quiz-subtitulo mb-4">Veja o verbo na forma dicionário e escreva a forma ます e o significado.</p>
+
+    <div class="d-flex justify-content-center mt-4">
+        <button type="button" class="btn btn-gerar p-3" id="btnGerar">Gerar verbo</button>
+    </div>
+
+    <div class="container d-flex flex-column align-items-center mt-5" style="gap: 1rem;">
+        <input class="form-control campo-quiz shadow-sm" style="max-width: 420px;" id="respostaVerbo" type="text" placeholder="Escreva sua forma ます" autocomplete="off">
+        <input class="form-control campo-quiz shadow-sm" style="max-width: 420px;" id="respostaSignificado" type="text" placeholder="Escreva seu significado" autocomplete="off">
+    </div>
+
+    <div class="d-flex justify-content-center mt-4">
+        <button type="button" class="btn btn-confirmar p-3" id="btnConferir">
+            さあ行こう！
+        </button>
+    </div>
+
+    <div id="respostaQuiz" class="text-center mt-5"></div>
+
+</div>
+
+<footer class="rodape-nihongo">
+    頑張って！ — continue praticando um pouco todos os dias
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="js/busca.js"></script>
+<script src="js/quiz-engine.js"></script>
+<script>
+
+const verbosBasicos = [
+  { base: "行く", masu: "行きます", meaning: "ir", tipo: "godan" },
+  { base: "来る", masu: "来ます", meaning: "vir", tipo: "irregular" },
+  { base: "食べる", masu: "食べます", meaning: "comer", tipo: "ichidan" },
+  { base: "飲む", masu: "飲みます", meaning: "beber", tipo: "godan" },
+  { base: "見る", masu: "見ます", meaning: "ver", tipo: "ichidan" },
+  { base: "聞く", masu: "聞きます", meaning: "ouvir", tipo: "godan" },
+  { base: "話す", masu: "話します", meaning: "falar", tipo: "godan" },
+  { base: "読む", masu: "読みます", meaning: "ler", tipo: "godan" },
+  { base: "書く", masu: "書きます", meaning: "escrever", tipo: "godan" },
+  { base: "買う", masu: "買います", meaning: "comprar", tipo: "godan" },
+  { base: "売る", masu: "売ります", meaning: "vender", tipo: "godan" },
+  { base: "作る", masu: "作ります", meaning: "fazer, criar", tipo: "godan" },
+  { base: "勉強する", masu: "勉強します", meaning: "estudar", tipo: "suru" },
+  { base: "仕事する", masu: "仕事します", meaning: "trabalhar", tipo: "suru" },
+  { base: "会う", masu: "会います", meaning: "encontrar", tipo: "godan" },
+  { base: "待つ", masu: "待ちます", meaning: "esperar", tipo: "godan" },
+  { base: "寝る", masu: "寝ます", meaning: "dormir", tipo: "ichidan" },
+  { base: "起きる", masu: "起きます", meaning: "acordar", tipo: "ichidan" },
+  { base: "歩く", masu: "歩きます", meaning: "andar", tipo: "godan" },
+  { base: "走る", masu: "走ります", meaning: "correr", tipo: "godan" },
+  { base: "泳ぐ", masu: "泳ぎます", meaning: "nadar", tipo: "godan" },
+  { base: "遊ぶ", masu: "遊びます", meaning: "brincar, jogar", tipo: "godan" },
+  { base: "帰る", masu: "帰ります", meaning: "voltar", tipo: "godan" },
+  { base: "教える", masu: "教えます", meaning: "ensinar", tipo: "ichidan" },
+  { base: "習う", masu: "習います", meaning: "aprender", tipo: "godan" },
+  { base: "使う", masu: "使います", meaning: "usar", tipo: "godan" },
+  { base: "開ける", masu: "開けます", meaning: "abrir", tipo: "ichidan" },
+  { base: "閉める", masu: "閉めます", meaning: "fechar", tipo: "ichidan" },
+  { base: "立つ", masu: "立ちます", meaning: "ficar em pé", tipo: "godan" },
+  { base: "座る", masu: "座ります", meaning: "sentar", tipo: "godan" }
+];
+
+QuizEngine.iniciarQuiz({
+  dados: verbosBasicos,
+  campoExibido: "base",
+  elExibicao: document.getElementById("verboEscolhido"),
+  elGerar: document.getElementById("btnGerar"),
+  elConferir: document.getElementById("btnConferir"),
+  elResultado: document.getElementById("respostaQuiz"),
+  campos: [
+    { el: document.getElementById("respostaVerbo"), campo: "masu" },
+    { el: document.getElementById("respostaSignificado"), campo: "meaning" }
+  ],
+  montarInfo: (item) =>
+    `<strong>Masu:</strong> ${item.masu}<br>` +
+    `<strong>Tradução:</strong> ${item.meaning}`
+});
+
+</script>
+</body>
+</html>
